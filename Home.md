@@ -1,28 +1,118 @@
-# Project Description #
-Microsoft Team Foundation Server (TFS) provides an alerting model where given a certain condition, such as a&nbsp;check-in, work item edit or build completion,&nbsp;an email can be sent to an interest party or a call&nbsp;made to a SOAP based web service.
- Using this SOAP model it is possible to&nbsp;provide any bespoke operations you wish that are triggered by a&nbsp;change on the TFS server.
+<div class="wikidoc">
 
-This framework is designed to ease the development of these bespoke SOAP wen services by providing helper methods for common XML processing steps and API operations such as calling back to the TFS server or accessing SMTP services.
+### Content
 
-They main differentiator of this project is that it also provides a Python based DSL that allows the actual operation performed when the endpoint is called to be edited without the need to&nbsp; to rebuild and redeploy the bespoke service.&nbsp;Operations
-are defined by script such as show below
+*   [Development](https://tfsalertsdsl.codeplex.com/wikipage?title=Development "Development") - How to work on the code base
+*   [Configuration](https://tfsalertsdsl.codeplex.com/wikipage?title=Configuration "Configuration") - How to install the tool on a production system
+*   [Sample DSL Script](https://tfsalertsdsl.codeplex.com/wikipage?title=Sample%20DSL%20Script "Sample DSL Script") - How to write a script, with some samples
+*   [DSL Library Methods](https://tfsalertsdsl.codeplex.com/wikipage?title=DSL%20Library%20Methods "DSL Library Methods") - The methods in the shipped TFS DSL assembly
+*   [Email Template](https://tfsalertsdsl.codeplex.com/wikipage?title=Email%20Template "Email Template") - Format of HTML template  for template driven email calls
+*   [Debugging](https://tfsalertsdsl.codeplex.com/wikipage?title=Debugging "Debugging") - How to get logging out of the system
 
-```
-import sys
-# Expect 2 args the event type and a value unique ID
-LogInfoMessage( &quot;The following arguments were passed&quot; )
-LogInfoMessage( sys.argv )<br>if sys.argv[0] == &quot;BuildEvent&quot; :
-   LogInfoMessage (&quot;A build event &quot; &#43; sys.argv[1])
-# a sample for using the DSL to create a work item is
-   #fields = {&quot;Title&quot;: &quot;The Title&quot;,&quot;Effort&quot;: 2, &quot;Description&quot;: &quot;The desc of the bug&quot;}
-   #teamproject = &quot;Scrum (TFVC)&quot;
-   #wi = CreateWorkItem(teamproject ,&quot;bug&quot;,fields)
-#LogInfoMessage (&quot;Work item '&quot; &#43; str(wi.Id) &#43; &quot;' has been created '&quot; &#43; wi.Title &#43;&quot;'&quot;)
-elif sys.argv[0] == &quot;WorkItemEvent&quot; :
-   LogInfoMessage (&quot;A wi event &quot; &#43; sys.argv[1])
-elif sys.argv[0] == &quot;CheckInEvent&quot; :
-LogInfoMessage (&quot;A checkin event &quot; &#43; sys.argv[1])
-else:
-   LogInfoMessage (&quot;Was not expecting to get here&quot;)
-```
+### Reference Material
 
+<table border="1" cellspacing="0" cellpadding="0">
+
+<tbody>
+
+<tr>
+
+<td valign="top" width="308">
+
+Sample application for TFS Alerts
+
+</td>
+
+<td valign="top" width="308">
+
+[http://www.ewaldhofman.nl/post/2010/08/02/How-to-use-WCF-to-subscribe-to-the-TFS-2010-Event-Service-rolling-up-hours.aspx](http://www.ewaldhofman.nl/post/2010/08/02/How-to-use-WCF-to-subscribe-to-the-TFS-2010-Event-Service-rolling-up-hours.aspx)
+
+</td>
+
+</tr>
+
+<tr>
+
+<td valign="top" width="308">
+
+Looking to see why subscriptions have failed in TFS
+
+</td>
+
+<td valign="top" width="308">
+
+[http://blogs.msdn.com/b/granth/archive/2009/10/28/tfs2010-diagnosing-email-and-soap-subscription-failures.aspx](http://blogs.msdn.com/b/granth/archive/2009/10/28/tfs2010-diagnosing-email-and-soap-subscription-failures.aspx)
+
+</td>
+
+</tr>
+
+<tr>
+
+<td valign="top" width="308">
+
+Altering the TFS Job service interval
+
+</td>
+
+<td valign="top" width="308">
+
+[http://blogs.msdn.com/b/chrisid/archive/2010/03/05/faster-delivery-of-notifications.aspx](http://blogs.msdn.com/b/chrisid/archive/2010/03/05/faster-delivery-of-notifications.aspx)
+
+</td>
+
+</tr>
+
+<tr>
+
+<td valign="top" width="308">
+
+MSDeploy command line deployment
+
+</td>
+
+<td valign="top" width="308">
+
+[http://technet.microsoft.com/en-us/library/dd569106(v=WS.10).aspx](http://technet.microsoft.com/en-us/library/dd569106(v=WS.10).aspx)
+
+</td>
+
+</tr>
+
+<tr>
+
+<td valign="top" width="308">
+
+Errors writing the TFS cache
+
+</td>
+
+<td valign="top" width="308">
+
+[http://stackoverflow.com/questions/5031476/system-io-access-error-on-cache-folder-in-asp-net-application](http://stackoverflow.com/questions/5031476/system-io-access-error-on-cache-folder-in-asp-net-application)
+
+</td>
+
+</tr>
+
+<tr>
+
+<td valign="top" width="308">
+
+DebugView
+
+</td>
+
+<td valign="top" width="308">
+
+[http://technet.microsoft.com/en-us/sysinternals/bb896647.aspx](http://technet.microsoft.com/en-us/sysinternals/bb896647.aspx)
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
