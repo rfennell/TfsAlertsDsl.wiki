@@ -2,7 +2,8 @@
 
 ### Content
 
-*   [Development](https://tfsalertsdsl.codeplex.com/wikipage?title=Development "Development") - How to work on the code base
+
+*   [Development](Development) - How to work on the code base
 *   [Configuration](https://tfsalertsdsl.codeplex.com/wikipage?title=Configuration "Configuration") - How to install the tool on a production system
 *   [Sample DSL Script](https://tfsalertsdsl.codeplex.com/wikipage?title=Sample%20DSL%20Script "Sample DSL Script") - How to write a script, with some samples
 *   [DSL Library Methods](https://tfsalertsdsl.codeplex.com/wikipage?title=DSL%20Library%20Methods "DSL Library Methods") - The methods in the shipped TFS DSL assembly
