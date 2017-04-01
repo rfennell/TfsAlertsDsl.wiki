@@ -4,11 +4,11 @@
 
 
 *   [Development](Development) - How to work on the code base
-*   [Configuration](https://tfsalertsdsl.codeplex.com/wikipage?title=Configuration "Configuration") - How to install the tool on a production system
-*   [Sample DSL Script](https://tfsalertsdsl.codeplex.com/wikipage?title=Sample%20DSL%20Script "Sample DSL Script") - How to write a script, with some samples
-*   [DSL Library Methods](https://tfsalertsdsl.codeplex.com/wikipage?title=DSL%20Library%20Methods "DSL Library Methods") - The methods in the shipped TFS DSL assembly
-*   [Email Template](https://tfsalertsdsl.codeplex.com/wikipage?title=Email%20Template "Email Template") - Format of HTML template  for template driven email calls
-*   [Debugging](https://tfsalertsdsl.codeplex.com/wikipage?title=Debugging "Debugging") - How to get logging out of the system
+*   [Configuration](Configuration) - How to install the tool on a production system
+*   [Sample DSL Script](Sample-DSL-Script) - How to write a script, with some samples
+*   [DSL Library Methods](DSL-Library-Methods) - The methods in the shipped TFS DSL assembly
+*   [Email Template](Email-Template) - Format of HTML template  for template driven email calls
+*   [Debugging](Debugging) - How to get logging out of the system
 
 ### Reference Material
 
