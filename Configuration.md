@@ -3,13 +3,13 @@
 
 #### Distribution Media
 
-The service can be shipped as a file system package. Which has been built and ZIP’d into a single file for ease of distribution in the [downloads area](https://tfsalertsdsl.codeplex.com/releases) (the solution also allows the building of a MSDeploy package)
+The service can be shipped as a file system package. Which has been built and ZIP’d into a single file for ease of distribution in the [downloads area](https://github.com/rfennell/TfsAlertsDsl/releases) (the solution also allows the building of a MSDeploy package)
 
 The service can be built as a MSDeploy package. This can be installed in a variety of ways i.e. IIS Manager or command line, and into a dedicated web site or virtual application. The choice is yours at installation time.
 
 This documentation assumes installation into a dedicated web site on your TFS server using the IIS Manager UI. You can however place the DSL endpoint on any IIS server your TFS server can see. 
 
-Note that if placing the DSL endpoint on the same server as the TFS AT you need to [consider Windows Loopback protection](http://blogs.blackmarble.co.uk/blogs/rfennell/post/2015/08/13/TF30063-Errors-accessing-a-TFS-2015-server-via-the-C-API-after-upgrade-from-2013.aspx)
+Note that if placing the DSL endpoint on the same server as the TFS AT you need to [consider Windows Loopback protection](http://blogs.blackmarble.co.uk/blogs/rfennell/post/2015/08/13/TF30063-Errors-accessing-a-TFS-2015-server-via-the-C-API-after-upgrade-from-2013)
 
 Note that you can setup this service to make use of SSL or an existing site, this will require some additional setup steps, details of these can be found on Microsoft IIS documentation sites.
 
@@ -57,26 +57,28 @@ All the service configuration is done via the IIS server web.config installed by
 
 You should not need to edit any of the WCF settings unless changing to SSL based communications.
 
-> <pre><appSettings>  
-> <font color="#4bacc6"><font color="#008000"><!-- The domain name to append to the user names associated with work items –></font>  
-> </font><add key="EmailDomain" value="mydomain.com"/>  
-> <font color="#008000"><!-- If true logging will occur to the System.Diagnostics.Trace and incoming events are saved to the LoggingFolder –>  
-> </font><add key="LogEventsToFile" value="True"/>  
-> <font color="#008000"><!-- The folder that the service will use for a TFS Cache (needs read/write access)—>  
-> </font><add key="WorkItemTrackingCacheRoot" value="C:\windows\temp"/>  
-> <font color="#008000"><!-- The folder the incomming alerts will be dumped to if requested –>  
-> </font><add key="LoggingFolder" value="C:\windows\temp"/>  
-> <font color="#008000"><!-- Address of SMTP server used to send email –>  
-> </font><add key="SMTPServer" value="mail.mydomain.com"/>  
-> <font color="#008000"><!-- The email address that email should be sent from –>  
-> </font><add key="FromEmail" value="tfsalert@mydomain.com"/>  
-> <font color="#008000"><!-- The script to run when event raised either fill path or script name. V 1.1.x.x and later, if left blank it will try to use a script in the form '[eventname].py'—>  
-> </font><add key="ScriptFile" value=" script.py"/>  
-> <font color="#008000"><!-- The location to load DSL library from if no full path is used for the scriptfile entry—>  
-> </font><add key="DSLFolder" value="C:\inetpub\TfsDslService\bin\DSL"/>  
-> <font color="#008000"><!-- The location to load DSL library from-->  
-> </font><add key="ScriptFolder" value="C:\inetpub\TfsDslService\Scripts"/>  
-> </appSettings></pre>
+```
+<appSettings>  
+<!-- The domain name to append to the user names associated with work items –>
+<add key="EmailDomain" value="mydomain.com"/>  
+<!-- If true logging will occur to the System.Diagnostics.Trace and incoming events are saved to the LoggingFolder –>
+<add key="LogEventsToFile" value="True"/>  
+<!-- The folder that the service will use for a TFS Cache (needs read/write access)—>  
+<add key="WorkItemTrackingCacheRoot" value="C:\windows\temp"/>  
+<!-- The folder the incomming alerts will be dumped to if requested –>  
+<add key="LoggingFolder" value="C:\windows\temp"/>  
+<!-- Address of SMTP server used to send email –>  
+<add key="SMTPServer" value="mail.mydomain.com"/>  
+<!-- The email address that email should be sent from –>  
+<add key="FromEmail" value="tfsalert@mydomain.com"/>  
+<!-- The script to run when event raised either fill path or script name. V 1.1.x.x and later, if left blank it will try to use a script in the form '[eventname].py'—>  
+<add key="ScriptFile" value=" script.py"/>  
+<!-- The location to load DSL library from if no full path is used for the scriptfile entry—>  
+<add key="DSLFolder" value="C:\inetpub\TfsDslService\bin\DSL"/>  
+<!-- The location to load DSL library from-->  
+<add key="ScriptFolder" value="C:\inetpub\TfsDslService\Scripts"/>  
+</appSettings>
+```
 
 #### Registering Alerts
 
@@ -120,4 +122,4 @@ If the script is not run use the techniques detailed in the [debug section](http
 **TOP TIPS**
 
 *   Make sure the URL you used in the alert registration matches the one for the actual IIS web site, typo's are easy to make.
-*   If you are hosting the DSL endpoint on the same server as the TFS AT make sure Windows Loopback protection is disabled else you could get a TF30063 error - [For details see this post](http://blogs.blackmarble.co.uk/blogs/rfennell/post/2015/08/13/TF30063-Errors-accessing-a-TFS-2015-server-via-the-C-API-after-upgrade-from-2013.aspx)
+*   If you are hosting the DSL endpoint on the same server as the TFS AT make sure Windows Loopback protection is disabled else you could get a TF30063 error - [For details see this post](http://blogs.blackmarble.co.uk/blogs/rfennell/post/2015/08/13/TF30063-Errors-accessing-a-TFS-2015-server-via-the-C-API-after-upgrade-from-2013)
