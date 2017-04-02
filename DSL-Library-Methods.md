@@ -22,7 +22,7 @@ The TFS DSL, at time of writing, provides the following methods
 *   GetChangeset - Gets a changeset from TFS
 *   CreateWorkItem - Creates a work item
 *   CurrentScriptFolder – Returns the folder the script engine is using to load scripts
-*   SendEmail -  Send an email. This method appears in two forms, one that takes a set of string. The second uses a template file ([see template format](https://tfsalertsdsl.codeplex.com/wikipage?title=Email%20Template))
+*   SendEmail -  Send an email. This method appears in two forms, one that takes a set of string. The second uses a template file ([see template format](Email-Template))
 *   IncrementBuildNumber - Update a pair of build arguments to new values - this is very specific to our needs as it has hard coded custom arguments name, I would expect GetBuildArgument will be used in most scripts (Added in 1.0.1.0)
 *   GetBuildArgument - Get a build argument value (Added in 1.0.1.0)
 *   SetBuildArgument - Sets a build argument value
