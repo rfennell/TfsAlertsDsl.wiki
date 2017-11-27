@@ -1,6 +1,11 @@
+# This is a Deprecated Project
+This project has been migrated from CodePlex
+
+It is longer under development, it has been moved to GitHub as CodePlex is closing down. It has been replaced by VSTSServiceHookDsl which supports operations via Service Hooks for used with both TFS and VSTS
+
 <div class="wikidoc">
 
-### Content
+# Content
 
 
 *   [Development](Development) - How to work on the code base
@@ -10,7 +15,7 @@
 *   [Email Template](Email-Template) - Format of HTML template  for template driven email calls
 *   [Debugging](Debugging) - How to get logging out of the system
 
-### Reference Material
+# Reference Material
 
 <table border="1" cellspacing="0" cellpadding="0">
 
